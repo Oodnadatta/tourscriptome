@@ -4,7 +4,7 @@ A web page that annotates FRASER aberrant splicing results
 (`results_per_junction.tsv`) with OMIM diseases and PanelApp Australia gene
 panels, including modes of inheritance.
 
-**Live page:** https://oodnadatta.github.io
+**Live page:** https://oodnadatta.github.io/tourscriptome/
 
 ## Features
 
@@ -12,7 +12,8 @@ panels, including modes of inheritance.
   evidence ratings
 - Filtering by sample, gene, disease, deltaPsi and rating
 - Direct links to OMIM and PanelApp Australia
-- Export of the annotated table in TSV format
+- Export of the full annotated table in TSV format, with annotation date and
+  reference data versions
 
 ## Data processing
 
