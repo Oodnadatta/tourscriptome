@@ -1,0 +1,8 @@
+seqnames	start	end	width	strand	sampleID	hgncSymbol	type	pValue	padjust	psiValue	deltaPsi	counts	totalCounts	meanCounts	meanTotalCounts	nonsplitCounts	nonsplitProportion	nonsplitProportion_99quantile	annotatedJunction	padjust_Genes_to_test_on_all_samples	numSamplesPerGene	numEventsPerGene	numSamplesPerJunc	potentialImpact	causesFrameshift	distNearestGene	UTR_overlap	blacklist
+chr17	1000500	1002300	1801	+	PATIENT_01	COL1A1	jaccard	1e-09	1e-04	0.48	-0.51	60	125	130.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	annotatedIntron_reducedUsage	NA	NA	NA	FALSE
+chr17	1000500	1004100	3601	+	PATIENT_01	COL1A1	jaccard	2e-09	2e-04	0.31	0.30	42	136	1.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	exonSkipping	NA	NA	NA	FALSE
+chr1	2200100	2203400	3301	+	PATIENT_01	INVENTED_GENE	jaccard	3e-09	3e-04	0.77	-0.20	472	612	677.9	NA	NA	NA	NA	NA	NA	NA	NA	NA	annotatedIntron_reducedUsage	NA	NA	NA	FALSE
+chr15	5100200	5100900	701	+	PATIENT_02	FBN1;INVENTED_GENE	jaccard	4e-09	4e-04	0.26	0.24	123	478	10.5	NA	NA	NA	NA	NA	NA	NA	NA	NA	multigenicSplicing	NA	NA	NA	FALSE
+chrX	7300000	7301200	1201	+	PATIENT_02	DMD	jaccard	5e-09	5e-04	0.94	0.18	270	286	255.4	NA	NA	NA	NA	NA	NA	NA	NA	NA	annotatedIntron_increasedUsage	NA	NA	NA	FALSE
+chr7	8800400	8802000	1601	+	PATIENT_03	CFTR	jaccard	6e-09	6e-04	0.17	-0.79	1	6	60.4	NA	NA	NA	NA	NA	NA	NA	NA	NA	annotatedIntron_reducedUsage	NA	NA	NA	FALSE
+chr21	8800400	8802000	1601	+	PATIENT_03	NA	jaccard	7e-09	7e-04	0.11	0.11	35799	328966	8633.2	NA	NA	NA	NA	NA	NA	NA	NA	NA	splicingBeyondGene	NA	NA	NA	TRUE

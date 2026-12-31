@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- This policy makes the browser block any request to another website,
+     so the patient file cannot be sent anywhere by this page. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>FRASER annotation viewer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>FRASER annotation viewer</h1>
+  <p>Annotates FRASER results with OMIM diseases and PanelApp Australia gene panels.</p>
+</header>
+<main>
+  <section id="drop" class="drop">
+    <label class="button" for="file">Choose a FRASER file</label>
+    <input id="file" type="file" accept=".tsv,.csv,.txt">
+    <button id="example" type="button" class="link">Try a fictitious example</button>
+    <p>or drop it here: <code>results_per_junction.tsv</code></p>
+    <p class="privacy">The file is processed on your computer and is not uploaded anywhere.</p>
+  </section>
+  <p id="message" role="status"></p>
+
+  <section id="results" hidden>
+    <div class="filters">
+      <label>Sample <select id="sample"></select></label>
+      <label>Gene or disease <input id="search" type="search"></label>
+      <label>Minimum |deltaPsi|
+        <select id="delta"><option value="0">all</option><option>0.1</option><option>0.2</option><option>0.3</option></select></label>
+      <label class="check"><input id="green" type="checkbox"> Green genes only</label>
+      <label class="check"><input id="blacklist" type="checkbox"> Hide blacklisted regions</label>
+      <label class="check"><input id="all" type="checkbox"> Show all columns</label>
+      <button id="export" type="button">Export all rows (TSV)</button>
+    </div>
+    <p id="count"></p>
+    <div class="scroll" tabindex="0"><table><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <details>
+    <summary>How to read the table</summary>
+    <ul>
+      <li><strong>deltaPsi</strong>: difference between the observed and expected usage of the junction in the sample.
+        <span class="down">Orange</span> = decreased usage, <span class="up">blue</span> = increased usage.
+        Absolute values above 0.3 indicate a marked change.</li>
+      <li><strong>PanelApp Australia</strong>: <span class="Green">Green</span> = high evidence,
+        <span class="Amber">Amber</span> = moderate evidence, <span class="Red">Red</span> = low evidence.</li>
+      <li><strong>Grey totalCounts</strong>: fewer than 20 reads, low reliability.</li>
+      <li><strong>Grey row</strong>: blacklisted region, low reliability.</li>
+      <li><strong>Empty cell</strong>: no entry found in this source, which does not exclude a role for the gene.</li>
+    </ul>
+  </details>
+</main>
+<footer>
+  <p id="versions">Loading reference data…</p>
+  <p>Sources: <a href="https://hpo.jax.org" rel="noreferrer">Human Phenotype Ontology</a>,
+     <a href="https://panelapp-aus.org" rel="noreferrer">PanelApp Australia</a>.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
